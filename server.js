@@ -15,5 +15,28 @@ app.get("/", (req, res) => {
 require("./app/routes/category.routes.js")(app);
 require("./app/routes/bike.routes.js")(app);
 
+const swaggerUi = require("swagger-ui-express");
+const swaggerJsDoc = require("swagger-jsdoc");
+
+const swaggerOptions = {
+  swaggerDefinition: {
+    openapi: "3.0.0",
+    info: {
+      title: "Bike-Rental-APP API",
+      version: "1.0.0",
+      description: "API documentation for bike-rental-app"
+    },
+    servers: [
+      {
+        url: "http://localhost:6868"
+      }
+    ]
+  },
+  apis: ["./app/routes/*.routes.js"]
+};
+
+const swaggerDocs = swaggerJsDoc(swaggerOptions);
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDocs));
+
 const PORT = process.env.NODE_DOCKER_PORT || 8080;
 app.listen(PORT, () => console.log(`Server is running on port ${PORT}.`));
