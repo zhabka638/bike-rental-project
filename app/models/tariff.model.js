@@ -15,7 +15,7 @@ module.exports = (sequelize, Sequelize) => {
     indexes: [
       {
         unique: true,
-        fields: ["categoryId", "startDate"]
+        fields: ["category_id", "start_date"]
       }
     ]
   });
